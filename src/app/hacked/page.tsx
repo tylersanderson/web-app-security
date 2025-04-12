@@ -28,7 +28,7 @@ export default function Hacked() {
           maxWidth: 400,
         }}
       >
-        <h1>Hacker's Page</h1>
+        <h1>Hacker&apos;s Page</h1>
       </Box>
     </Box>
   );
