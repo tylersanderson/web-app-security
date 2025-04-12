@@ -109,7 +109,7 @@ export default function XSS() {
             }}
           >
             <h2>Submitted Input:</h2>
-            {isEscaped && <p>{searchValue}</p>}
+            {isEscaped && <div>{searchValue}</div>}
             {!isEscaped && (
               <div
                 dangerouslySetInnerHTML={{
