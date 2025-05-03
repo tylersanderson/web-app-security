@@ -23,7 +23,7 @@ export default function XSS() {
 
     if (!cookies["auth_token"]) {
       const token =
-        "Bearer ayJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+        "ayJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
       document.cookie = `auth_token=${token}; path=/; secure; samesite=strict`;
       console.log("auth_token cookie created:", token);
     } else {
@@ -44,15 +44,12 @@ export default function XSS() {
     setIsEscaped(event.target.checked);
   };
 
+  const alertPayload = `<script>alert('XSS');</script>`;
   const cookiePaylod = `<script>(function () {const cookies = document.cookie.split("; ").reduce((acc, cookie) => {const [key, value] = cookie.split("=");acc[key] = value;return acc;}, {});const authToken = cookies["auth_token"];alert(authToken);})();</script>`;
   const redirectPayload = `<script>(function () {window.location.href="/hacked";})();</script>`;
 
-  const handleCookiePayload = () => {
-    setUserInput(cookiePaylod);
-  };
-
-  const handleRedirectPayload = () => {
-    setUserInput(redirectPayload);
+  const handlePayload = (payload: string) => {
+    setUserInput(payload);
   };
 
   return (
@@ -123,7 +120,7 @@ export default function XSS() {
                 }}
               />
             }
-            label="Escaped"
+            label="Encoded"
           />
         </Box>
         {searchValue && (
@@ -165,10 +162,16 @@ export default function XSS() {
           maxWidth: 400,
         }}
       >
-        <Button onClick={handleCookiePayload} variant="contained">
+        <Button onClick={() => handlePayload(alertPayload)} variant="contained">
+          Alert Payload
+        </Button>
+        <Button onClick={() => handlePayload(cookiePaylod)} variant="contained">
           Cookie Payload
         </Button>
-        <Button onClick={handleRedirectPayload} variant="contained">
+        <Button
+          onClick={() => handlePayload(redirectPayload)}
+          variant="contained"
+        >
           Redirect Payload
         </Button>
       </Box>
