@@ -35,9 +35,15 @@ export default function XSS() {
     setUserInput(event.target.value);
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const handleSubmit = (event?: React.FormEvent<HTMLFormElement>) => {
+    event?.preventDefault();
     window.location.href = `/xss?search=${userInput}&escaped=${isEscaped}`;
+  };
+
+  const handleClear = () => {
+    setUserInput("");
+    setIsEscaped(false);
+    window.location.href = "/xss";
   };
 
   const handleEscapedToggle = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -173,6 +179,14 @@ export default function XSS() {
           variant="contained"
         >
           Redirect Payload
+        </Button>
+      </Box>
+      <Box sx={{ display: "flex", gap: 3, padding: 2 }}>
+        <Button onClick={() => handleSubmit()} variant="contained">
+          Submit
+        </Button>
+        <Button onClick={handleClear} variant="contained">
+          Clear
         </Button>
       </Box>
     </Box>
