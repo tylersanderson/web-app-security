@@ -4,6 +4,13 @@ A small [Next.js](https://nextjs.org) app containing intentionally vulnerable, i
 
 > **Warning:** These pages are deliberately insecure (e.g. unsanitized `dangerouslySetInnerHTML`, `rel="opener"`, embeddable pages). Do **not** deploy this to a public or production environment, and do not copy these patterns into real applications.
 
+## Presentation
+
+These demos accompany a Nebraska.Code talk on web application security.
+
+- **Video:** [Watch the recording on YouTube](https://www.youtube.com/watch?v=JxgxiAD2j30)
+- **Slides:** [slides/web-application-security.pdf](slides/web-application-security.pdf)
+
 ## Demos
 
 | Route | Attack | What it shows |
@@ -79,6 +86,8 @@ src/app/
 ├── legit/page.tsx          # "Trusted" page
 └── hacked/page.tsx         # "Attacker" page
 public/                     # Static assets
+slides/
+└── web-application-security.pdf  # Presentation slides
 ```
 
 Every demo is a self-contained client component (`"use client"`) built from MUI components, so adding a new one is just a new folder with a `page.tsx`.
